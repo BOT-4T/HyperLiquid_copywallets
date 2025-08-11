@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CopyWallet Hyperliquid – Bot de Copytrading</title>
+  <meta name="description" content="Landing page prête à déployer pour un bot CopyWallet sur Hyperliquid. Sélection de whales, risk management, alertes Telegram. Deux offres : Signaux (599€) ou Bot + Setup (999€)." />
+  <meta property="og:title" content="CopyWallet Hyperliquid – Bot de Copytrading" />
+  <meta property="og:description" content="Copie automatique des meilleures adresses Hyperliquid. Sélection rigoureuse, contrôle du risque, alertes Telegram. Deux offres simples." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Cpath d='M24 60c20 14 32-18 52-8-8-14-18-18-32-8-10 8-14 14-20 16z' fill='white' fill-opacity='.6'/%3E%3C/svg%3E"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); }
+    .grid-bg { background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 18px 18px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 selection:bg-cyan-400/30">
+  <!-- ============== NAVBAR ============== -->
+  <header class="sticky top-0 z-50 bg-slate-950/80 border-b border-white/10 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600"></div>
+        <span class="font-semibold tracking-tight">CopyWallet Hyperliquid</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#features" class="hover:text-white">Fonctionnalités</a>
+        <a href="#how" class="hover:text-white">Comment ça marche</a>
+        <a href="#pricing" class="hover:text-white">Tarifs</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+      <a href="https://t.me/cephee05" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 px-4 py-2 text-sm font-semibold shadow-lg shadow-cyan-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-400">DM Telegram</a>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 grid-bg"></div>
+    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-cyan-500/30 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-violet-600/30 blur-3xl"></div>
+
+    <div class="mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 px-3 py-1 text-xs text-cyan-300 mb-4">
+          <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>Prévente limitée</span>
+          <span class="opacity-50">— se termine dans</span>
+          <span id="countdown" class="font-mono tabular-nums"></span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">Copiez les meilleurs traders <span class="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">sur Hyperliquid</span></h1>
+        <p class="mt-4 text-slate-300">CopyWallet automatise la copie des adresses gagnantes que nous sélectionnons (whales & <em>power users</em>). Risk management intégré, alertes Telegram et logs détaillés. Compatible papier & live.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#pricing" class="rounded-2xl bg-white/95 text-slate-900 px-5 py-3 text-sm font-semibold hover:bg-white">Voir les offres</a>
+          <a href="https://t.me/cephee05" target="_blank" rel="noopener" class="rounded-2xl border border-white/20 px-5 py-3 text-sm font-semibold hover:bg-white/10">Parler au fondateur (@cephee05)</a>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-400">
+          <span class="inline-flex items-center gap-2 rounded-xl glass px-3 py-1"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>PAPER & LIVE</span>
+          <span class="inline-flex items-center gap-2 rounded-xl glass px-3 py-1">Sélection wallets curatée</span>
+          <span class="inline-flex items-center gap-2 rounded-xl glass px-3 py-1">Alertes Telegram</span>
+          <span class="inline-flex items-center gap-2 rounded-xl glass px-3 py-1">CSV logs & suivi</span>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 blur-2xl"></div>
+        <div class="glass rounded-3xl p-6">
+          <div class="grid gap-4">
+            <div class="rounded-2xl bg-black/40 p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Signal</span><span class="font-mono">HL/BTC-PERP</span>
+              </div>
+              <p class="mt-2 text-sm"><span class="text-emerald-400 font-semibold">OPEN LONG</span> @ 106,872 — Wallet 0x82d8…e32ff</p>
+              <p class="text-xs text-slate-400">SL: -2.0% · TP: +4.0% · Risk: 1.0%</p>
+            </div>
+            <div class="rounded-2xl bg-black/40 p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Signal</span><span class="font-mono">HL/SOL-PERP</span>
+              </div>
+              <p class="mt-2 text-sm"><span class="text-rose-400 font-semibold">CLOSE LONG</span> @ 184.35 — PnL +3.2%</p>
+              <p class="text-xs text-slate-400">Durée: 7h12 · Reason: target hit</p>
+            </div>
+            <div class="rounded-2xl bg-black/40 p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Health</span><span class="font-mono">Bot • Heartbeat</span>
+              </div>
+              <p class="mt-2 text-sm">Tout tourne. 2/6 slots dispo · 0 erreurs · 3 positions actives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TRUST ============== -->
+  <section class="mx-auto max-w-7xl px-6 py-8">
+    <div class="grid md:grid-cols-3 gap-4 text-xs text-slate-300">
+      <div class="glass rounded-2xl p-4">Sélection manuelle + scoring quanti (win rate, PF, drawdown, endurance)</div>
+      <div class="glass rounded-2xl p-4">Contrôles: cap d'exposition, 1 position/paire/wallet, kill switch</div>
+      <div class="glass rounded-2xl p-4">Transparence: Telegram en temps réel + CSV (signals, executions, PnL)</div>
+    </div>
+  </section>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section id="how" class="mx-auto max-w-7xl px-6 py-14">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold">Comment ça marche</h2>
+        <ol class="mt-6 space-y-4">
+          <li class="flex gap-4"><span class="h-7 w-7 shrink-0 rounded-full bg-cyan-500/20 text-cyan-300 grid place-content-center font-semibold">1</span><p>Sélection d'adresses <strong>Hyperliquid</strong> performantes via historique public et métriques (win rate, PF, drawdown, régularité).</p></li>
+          <li class="flex gap-4"><span class="h-7 w-7 shrink-0 rounded-full bg-cyan-500/20 text-cyan-300 grid place-content-center font-semibold">2</span><p>Copie des <strong>ouvertures/fermetures</strong> (Long/Short) avec sizing et limites (allocation, nb de positions, par paire).</p></li>
+          <li class="flex gap-4"><span class="h-7 w-7 shrink-0 rounded-full bg-cyan-500/20 text-cyan-300 grid place-content-center font-semibold">3</span><p>Alertes <strong>Telegram</strong> + logs CSV (signals, executions, open positions, daily PnL).</p></li>
+          <li class="flex gap-4"><span class="h-7 w-7 shrink-0 rounded-full bg-cyan-500/20 text-cyan-300 grid place-content-center font-semibold">4</span><p>Mode <strong>PAPER</strong> (fictif) prêt à tester. Passage en live possible (à vos risques, non conseillé sans tests suffisants).</p></li>
+        </ol>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="text-lg font-semibold">Exchanges compatibles</h3>
+        <p class="mt-2 text-sm text-slate-300">Hyperliquid natif. Pour signaux multi-exchanges, compatibilité <strong>ccxt</strong> (ex: Binance, Bybit, Bitget, OKX, Kraken, KuCoin, Coinbase, etc.).</p>
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-3 text-xs text-slate-300">
+          <div class="rounded-xl bg-black/40 p-3">Hyperliquid</div>
+          <div class="rounded-xl bg-black/40 p-3">Binance*</div>
+          <div class="rounded-xl bg-black/40 p-3">Bybit*</div>
+          <div class="rounded-xl bg-black/40 p-3">Bitget*</div>
+          <div class="rounded-xl bg-black/40 p-3">OKX*</div>
+          <div class="rounded-xl bg-black/40 p-3">Kraken*</div>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">*via ccxt (pour la partie signaux/monitoring). La copie live vise Hyperliquid.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section id="features" class="mx-auto max-w-7xl px-6 py-14">
+    <h2 class="text-2xl md:text-3xl font-bold">Ce que vous obtenez</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">Sélection de wallets</h3>
+        <p class="mt-2 text-sm text-slate-300">Score multi-critères (win rate, PF, drawdown, endurance, fréquence). Liste mise à jour périodiquement.</p>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">Risk management</h3>
+        <p class="mt-2 text-sm text-slate-300">Cap d'exposition global, 1 position/paire/wallet, limite du nb de positions actives, kill switch.</p>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">Alertes & Journaux</h3>
+        <p class="mt-2 text-sm text-slate-300">Telegram temps réel (boot, OPEN/CLOSE, heartbeats, erreurs) + CSV (signals/executions/daily PnL).</p>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">PAPER d'abord</h3>
+        <p class="mt-2 text-sm text-slate-300">Mode fictif propre (prix best/mid/px, max fill age, etc.) pour tester sans risque avant tout live.</p>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">Setup assisté</h3>
+        <p class="mt-2 text-sm text-slate-300">Option d'installation sur VPS, configuration .env, tests, et check-list de sécurité (tokens, clés, limites).</p>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <h3 class="font-semibold">Support</h3>
+        <p class="mt-2 text-sm text-slate-300">Accompagnement par DM Telegram (@cephee05) pour démarrage + Q/R.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PRICING ============== -->
+  <section id="pricing" class="mx-auto max-w-7xl px-6 py-14">
+    <div class="text-center">
+      <h2 class="text-2xl md:text-3xl font-bold">Tarifs simples</h2>
+      <p class="mt-2 text-slate-300">Prévente limitée. Paiement en crypto possible. Facture disponible.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-6">
+      <!-- Signals only -->
+      <div class="relative rounded-3xl p-6 md:p-8 border border-white/10 bg-gradient-to-b from-white/5 to-transparent">
+        <div class="absolute -top-3 left-6 text-[10px] rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-emerald-300">Entrée facile</div>
+        <h3 class="text-xl font-bold">Signals Only</h3>
+        <p class="mt-1 text-sm text-slate-300">Alerte quand un wallet ouvre/ferme. Pas de code livré.</p>
+        <div class="mt-4 flex items-end gap-2">
+          <span class="text-4xl font-extrabold tracking-tight">599€</span>
+          <span class="text-xs text-slate-400 line-through">699€</span>
+        </div>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>• Accès aux signaux sélectionnés</li>
+          <li>• Alertes Telegram en temps réel</li>
+          <li>• Vue performance agrégée (DM)</li>
+          <li>• Conseils de risk management</li>
+        </ul>
+        <a href="https://t.me/cephee05" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center rounded-2xl bg-white/95 text-slate-900 px-5 py-3 text-sm font-semibold hover:bg-white">DM pour démarrer</a>
+      </div>
+
+      <!-- Bot + Setup -->
+      <div class="relative rounded-3xl p-6 md:p-8 border border-white/10 bg-gradient-to-b from-violet-500/10 to-transparent">
+        <div class="absolute -top-3 left-6 text-[10px] rounded-full border border-cyan-400/40 bg-cyan-400/10 px-2 py-0.5 text-cyan-300">Le plus demandé</div>
+        <h3 class="text-xl font-bold">CopyWallet – Bot + Setup</h3>
+        <p class="mt-1 text-sm text-slate-300">Script de copie (PAPER prêt), setup VPS & Telegram, logs CSV.</p>
+        <div class="mt-4 flex items-end gap-2">
+          <span class="text-4xl font-extrabold tracking-tight">999€</span>
+          <span class="text-xs text-slate-400 line-through">1499€</span>
+        </div>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>• Script CopyWallet (papier, live en option)</li>
+          <li>• Sélection de wallets (liste initiale)</li>
+          <li>• Risk caps, kill switch, 1 pos/paire/wallet</li>
+          <li>• Telegram: boot, OPEN/CLOSE, heartbeats, erreurs</li>
+          <li>• CSV: signals, executions, open_positions, daily_pnl</li>
+          <li>• Assistance installation (.env, tests, check-list)</li>
+        </ul>
+        <a href="https://t.me/cephee05" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 px-5 py-3 text-sm font-semibold shadow-lg shadow-cyan-500/20">Réserver un slot</a>
+        <p class="mt-3 text-xs text-slate-400">Slots limités (charge serveur & support). Priorité aux premiers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FAQ ============== -->
+  <section id="faq" class="mx-auto max-w-7xl px-6 py-14">
+    <h2 class="text-2xl md:text-3xl font-bold">FAQ</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6 text-sm">
+      <div class="glass rounded-2xl p-5">
+        <h3 class="font-semibold">Est-ce légal ?</h3>
+        <p class="mt-2 text-slate-300">Le bot copie des signaux issus de données publiques. Vous restez responsable de l'usage et du respect des CGU/lois de votre juridiction. Ceci n'est pas un conseil financier.</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="font-semibold">Performance garantie ?</h3>
+        <p class="mt-2 text-slate-300">Aucune performance n'est garantie. Les résultats passés ne préjugent pas des résultats futurs. Testez en <strong>PAPER</strong> avant toute mise en réel.</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="font-semibold">Paiement & facture ?</h3>
+        <p class="mt-2 text-slate-300">Crypto acceptée. Facture disponible. Remboursement possible en cas de non-livraison dans le délai convenu.</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="font-semibold">Support et mises à jour ?</h3>
+        <p class="mt-2 text-slate-300">Support de démarrage inclus. Mises à jour critiques partagées aux clients. Options d'accompagnement sur demande.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CTA FOOTER ============== -->
+  <section class="mx-auto max-w-7xl px-6 pb-20">
+    <div class="glass rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-xl md:text-2xl font-bold">Besoin d'une démo rapide ?</h3>
+        <p class="mt-1 text-slate-300">DM <strong>@cephee05</strong> sur Telegram. Je vous montre le flux d'alertes et les CSV.</p>
+      </div>
+      <a href="https://t.me/cephee05" target="_blank" rel="noopener" class="rounded-2xl bg-white/95 text-slate-900 px-5 py-3 text-sm font-semibold hover:bg-white">DM Telegram</a>
+    </div>
+    <p class="mt-6 text-center text-[11px] text-slate-500">© <span id="y"></span> CopyWallet Hyperliquid. Tous droits réservés. Ceci n'est pas un conseil en investissement.</p>
+  </section>
+
+  <script>
+    // Countdown 48h (client-side)
+    (function(){
+      const el = document.getElementById('countdown');
+      const end = Date.now() + 48*60*60*1000; // 48h rolling
+      function tick(){
+        const left = Math.max(0, end - Date.now());
+        const h = Math.floor(left/3_600_000);
+        const m = Math.floor((left%3_600_000)/60_000);
+        const s = Math.floor((left%60_000)/1000);
+        el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if(left>0) requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
